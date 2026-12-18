@@ -1,5 +1,7 @@
 import type { CollectionConfig } from 'payload'
 import { HeroBlock } from '../blocks/HeroBlock'
+import { LogoCloudBlock } from '@/blocks/LogoBlock'
+import { FeatureGridBlock } from '@/blocks/FeaturedBlock'
 
 export const Pages: CollectionConfig = {
   slug: 'pages',
@@ -31,7 +33,7 @@ export const Pages: CollectionConfig = {
       label: 'Susunan Section Halaman',
       type: 'blocks',
       required: true,
-      blocks: [HeroBlock],
+      blocks: [HeroBlock, LogoCloudBlock, FeatureGridBlock],
     },
   ],
 }

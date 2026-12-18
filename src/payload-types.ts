@@ -175,64 +175,108 @@ export interface Page {
    * Contoh: home atau promo-ramadhan (nanti diakses di /home atau /promo-ramadhan)
    */
   slug: string;
-  layout: {
-    designPreset: 'sales-growth' | 'finance-analytics' | 'company-profile' | 'product-showcase';
-    badgeText: string;
-    headline: string;
-    subheadline?: string | null;
-    primaryCta: {
-      label: string;
-      href: string;
-    };
-    secondaryCta?: {
-      label?: string | null;
-      href?: string | null;
-      /**
-       * Contoh: 2 min
-       */
-      duration?: string | null;
-    };
-    backgroundImage?: (number | null) | Media;
-    leftMedia?: (number | null) | Media;
-    rightMedia?: (number | null) | Media;
-    trustedTitle?: string | null;
-    clientLogos?:
-      | {
-          logo: number | Media;
-          alt?: string | null;
-          id?: string | null;
-        }[]
-      | null;
-    stats?:
-      | {
-          value: string;
+  layout: (
+    | {
+        designPreset: 'sales-growth' | 'finance-analytics' | 'company-profile' | 'product-showcase';
+        badgeText: string;
+        headline: string;
+        subheadline?: string | null;
+        primaryCta: {
           label: string;
-          id?: string | null;
-        }[]
-      | null;
-    portraitWoman?: (number | null) | Media;
-    portraitMan?: (number | null) | Media;
-    employeeCard?: {
-      image?: (number | null) | Media;
-      label?: string | null;
-      value?: string | null;
-      description?: string | null;
-    };
-    customerCard?: {
-      image?: (number | null) | Media;
-      label?: string | null;
-      value?: string | null;
-      rating?: string | null;
-    };
-    savingsCard?: {
-      label?: string | null;
-      value?: string | null;
-      trend?: string | null;
-    };
-    id?: string | null;
-    blockName?: string | null;
-    blockType: 'hero';
-  }[];
+          href: string;
+        };
+        secondaryCta?: {
+          label?: string | null;
+          href?: string | null;
+          /**
+           * Contoh: 2 min
+           */
+          duration?: string | null;
+        };
+        backgroundImage?: (number | null) | Media;
+        leftMedia?: (number | null) | Media;
+        rightMedia?: (number | null) | Media;
+        trustedTitle?: string | null;
+        clientLogos?:
+          | {
+              logo: number | Media;
+              alt?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+        stats?:
+          | {
+              value: string;
+              label: string;
+              id?: string | null;
+            }[]
+          | null;
+        portraitWoman?: (number | null) | Media;
+        portraitMan?: (number | null) | Media;
+        employeeCard?: {
+          image?: (number | null) | Media;
+          label?: string | null;
+          value?: string | null;
+          description?: string | null;
+        };
+        customerCard?: {
+          image?: (number | null) | Media;
+          label?: string | null;
+          value?: string | null;
+          rating?: string | null;
+        };
+        savingsCard?: {
+          label?: string | null;
+          value?: string | null;
+          trend?: string | null;
+        };
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'hero';
+      }
+    | {
+        title?: string | null;
+        appearance?: {
+          /**
+           * Default uses px-80 on desktop, Wide uses px-12.
+           */
+          paddingSize?: ('default' | 'wide') | null;
+          useBackground?: boolean | null;
+        };
+        logos?:
+          | {
+              name: string;
+              image: number | Media;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'logoCloud';
+      }
+    | {
+        layoutVariant?: ('grid' | 'split-image') | null;
+        appearance?: {
+          badgeStyle?: ('sales-growth' | 'finance-analytics' | 'company-profile' | 'product-showcase') | null;
+          numberBgColor?: ('neutral' | 'forest' | 'wood' | 'orange' | 'peach') | null;
+        };
+        eyebrow?: string | null;
+        headline: string;
+        subheadline?: string | null;
+        features?:
+          | {
+              title: string;
+              description: string;
+              id?: string | null;
+            }[]
+          | null;
+        mainImage?: (number | null) | Media;
+        insetImage?: (number | null) | Media;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'featureGrid';
+      }
+  )[];
   updatedAt: string;
   createdAt: string;
 }
@@ -428,6 +472,51 @@ export interface PagesSelect<T extends boolean = true> {
                     value?: T;
                     trend?: T;
                   };
+              id?: T;
+              blockName?: T;
+            };
+        logoCloud?:
+          | T
+          | {
+              title?: T;
+              appearance?:
+                | T
+                | {
+                    paddingSize?: T;
+                    useBackground?: T;
+                  };
+              logos?:
+                | T
+                | {
+                    name?: T;
+                    image?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        featureGrid?:
+          | T
+          | {
+              layoutVariant?: T;
+              appearance?:
+                | T
+                | {
+                    badgeStyle?: T;
+                    numberBgColor?: T;
+                  };
+              eyebrow?: T;
+              headline?: T;
+              subheadline?: T;
+              features?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    id?: T;
+                  };
+              mainImage?: T;
+              insetImage?: T;
               id?: T;
               blockName?: T;
             };

@@ -1,7 +1,10 @@
 import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
 import config from '@payload-config'
-import { HeroSection, type HeroBlockData } from '@/components/blocks/HeroSection'
+// Sesuaikan path import ke file Hero barumu:
+import { HeroSection } from '@/components/blocks/hero/HeroSection'
+import { LogoCloud } from '@/components/blocks/logo-partner/LogoCloud'
+import { FeatureGrid } from '@/components/blocks/featured-grid/FeaturedGrid'
 
 type PageProps = {
   params: Promise<{ slug: string }>
@@ -30,11 +33,21 @@ export default async function DynamicPage({ params }: PageProps) {
   return (
     <main className="min-h-screen">
       {(page.layout || []).map((block, index) => {
-        if (block.blockType === 'hero') {
-          return <HeroSection key={block.id || index} block={block as unknown as HeroBlockData} />
-        }
+        switch (block.blockType) {
+          case 'hero':
+            return <HeroSection key={block.id || index} {...block} />
+          // Nanti section lain tinggal tambah di sini:
+          // case 'featureGrid':
+          //   return <FeatureGrid key={block.id || index} {...block} />
+          case 'logoCloud':
+            return <LogoCloud key={block.id || index} block={block} />
 
-        return null
+          case 'featureGrid':
+            return <FeatureGrid key={block.id || index} block={block} />
+
+          default:
+            return null
+        }
       })}
     </main>
   )
