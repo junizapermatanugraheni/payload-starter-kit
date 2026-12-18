@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  /* Tipografi */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Palet Dasar & Aksen (bisa disesuaikan saat desain final masuk) */
+  --color-cream: #FDEBD0;
+  --color-forest: #0B4F35;
+  --color-forest-dark: #0B3B2E;
+  --color-ink: #0F172A;
+  --color-muted: #475569;
+  --color-surface: #F8FAFC;
+
+  /* --- Warna Brand / Tema --- */
+  --color-cream: #FAF8F5;
+  --color-forest: #1a2e26;
+  --color-forest-dark: #162822;
+  --color-peach: #F3C7AA;
+  --color-wood: #6A3D04;
+  --color-surface: #f2f4f3;
+  --color-muted: #6b7280;
+
+  /* --- Radius / Spacing Umum --- */
+  --radius-card: 1rem;
+  --radius-section: 1.5rem;
+}
+
+@layer base {
+
+  html,
+  body {
+    min-height: 100%;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: #FFFFFF;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+}
+
+@layer components {
+  .hero-container {
+    @apply mx-auto w-full max-w-7xl px-4 py-4 sm:px-6 sm:py-6 lg:px-8 lg:py-8 my-4;
+  }
+
+  .section-container {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Base button */
+  .btn-base {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-medium transition duration-200 cursor-pointer disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  /* 1. Solid / Dengan Background */
+  .btn-solid {
+    @apply bg-neutral-950 text-white shadow-sm hover:bg-neutral-800;
+  }
+
+  /* 2. Solid Putih (untuk background gelap) */
+  .btn-solid-light {
+    @apply bg-white text-forest-dark shadow-sm hover:bg-neutral-100;
+  }
+
+  /* 3. Ghost / None Background */
+  .btn-ghost {
+    @apply bg-transparent text-neutral-900 hover:bg-neutral-100;
+  }
+
+  /* 4. Outline dengan Background halus (seperti tombol See Our Work di Sales Growth) */
+  .btn-outline-soft {
+    @apply border border-orange-200/80 bg-linear-to-r from-orange-50/90 via-white to-orange-50/70 text-neutral-800 shadow-xs hover:border-orange-300 hover:bg-orange-50;
+  }
+
+  /* 5. Outline tanpa Background (transparan) */
+  .btn-outline {
+    @apply border border-current bg-transparent hover:bg-white/10;
+  }
+}

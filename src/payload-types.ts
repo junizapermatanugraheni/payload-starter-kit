@@ -69,6 +69,7 @@ export interface Config {
   collections: {
     users: User;
     media: Media;
+    pages: Page;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -78,6 +79,7 @@ export interface Config {
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    pages: PagesSelect<false> | PagesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -149,7 +151,7 @@ export interface User {
  */
 export interface Media {
   id: number;
-  alt: string;
+  alt?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -161,6 +163,78 @@ export interface Media {
   height?: number | null;
   focalX?: number | null;
   focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages".
+ */
+export interface Page {
+  id: number;
+  title: string;
+  /**
+   * Contoh: home atau promo-ramadhan (nanti diakses di /home atau /promo-ramadhan)
+   */
+  slug: string;
+  layout: {
+    designPreset: 'sales-growth' | 'finance-analytics' | 'company-profile' | 'product-showcase';
+    badgeText: string;
+    headline: string;
+    subheadline?: string | null;
+    primaryCta: {
+      label: string;
+      href: string;
+    };
+    secondaryCta?: {
+      label?: string | null;
+      href?: string | null;
+      /**
+       * Contoh: 2 min
+       */
+      duration?: string | null;
+    };
+    backgroundImage?: (number | null) | Media;
+    leftMedia?: (number | null) | Media;
+    rightMedia?: (number | null) | Media;
+    trustedTitle?: string | null;
+    clientLogos?:
+      | {
+          logo: number | Media;
+          alt?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    stats?:
+      | {
+          value: string;
+          label: string;
+          id?: string | null;
+        }[]
+      | null;
+    portraitWoman?: (number | null) | Media;
+    portraitMan?: (number | null) | Media;
+    employeeCard?: {
+      image?: (number | null) | Media;
+      label?: string | null;
+      value?: string | null;
+      description?: string | null;
+    };
+    customerCard?: {
+      image?: (number | null) | Media;
+      label?: string | null;
+      value?: string | null;
+      rating?: string | null;
+    };
+    savingsCard?: {
+      label?: string | null;
+      value?: string | null;
+      trend?: string | null;
+    };
+    id?: string | null;
+    blockName?: string | null;
+    blockType: 'hero';
+  }[];
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -193,6 +267,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'pages';
+        value: number | Page;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -276,6 +354,86 @@ export interface MediaSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages_select".
+ */
+export interface PagesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  layout?:
+    | T
+    | {
+        hero?:
+          | T
+          | {
+              designPreset?: T;
+              badgeText?: T;
+              headline?: T;
+              subheadline?: T;
+              primaryCta?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              secondaryCta?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                    duration?: T;
+                  };
+              backgroundImage?: T;
+              leftMedia?: T;
+              rightMedia?: T;
+              trustedTitle?: T;
+              clientLogos?:
+                | T
+                | {
+                    logo?: T;
+                    alt?: T;
+                    id?: T;
+                  };
+              stats?:
+                | T
+                | {
+                    value?: T;
+                    label?: T;
+                    id?: T;
+                  };
+              portraitWoman?: T;
+              portraitMan?: T;
+              employeeCard?:
+                | T
+                | {
+                    image?: T;
+                    label?: T;
+                    value?: T;
+                    description?: T;
+                  };
+              customerCard?:
+                | T
+                | {
+                    image?: T;
+                    label?: T;
+                    value?: T;
+                    rating?: T;
+                  };
+              savingsCard?:
+                | T
+                | {
+                    label?: T;
+                    value?: T;
+                    trend?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+      };
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
