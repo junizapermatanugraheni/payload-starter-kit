@@ -55,7 +55,7 @@ export const LogoCloud: React.FC<{ block?: LogoCloudBlockData }> = ({ block }) =
         ]
 
   // Mapping class dinamis berdasarkan input CMS
-  const paddingClass = paddingSize === 'wide' ? 'px-6 md:px-12' : 'px-6 md:px-80'
+  const paddingClass = paddingSize === 'wide' ? 'px-6 md:px-12' : 'px-6 md:px-12 lg:px-80'
   const bgClass = useBackground ? 'bg-[#f8f7f5]' : 'bg-white'
   const fadeFromLeft = useBackground ? 'from-[#f8f7f5] to-transparent' : 'from-white to-transparent'
   const fadeFromRight = useBackground
@@ -72,7 +72,7 @@ export const LogoCloud: React.FC<{ block?: LogoCloudBlockData }> = ({ block }) =
   }
 
   return (
-    <section className={`mb-24 ${bgClass}`}>
+    <section className={`my-16 md:my-24${bgClass}`}>
       <div className={`${bgClass} py-8 md:py-10 ${paddingClass}`}>
         {/* Header + Tombol Panah */}
         <div className="flex items-center justify-between gap-4">

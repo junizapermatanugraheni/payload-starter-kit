@@ -5,6 +5,9 @@ import config from '@payload-config'
 import { HeroSection } from '@/components/blocks/hero/HeroSection'
 import { LogoCloud } from '@/components/blocks/logo-partner/LogoCloud'
 import { FeatureGrid } from '@/components/blocks/featured-grid/FeaturedGrid'
+import { CtaBanner } from '@/components/blocks/cta-banner/CtaBanner'
+import { StepsList } from '@/components/blocks/steps-list/StepsList'
+import { Testimonials } from '@/components/blocks/testimonials/Testimonials'
 
 type PageProps = {
   params: Promise<{ slug: string }>
@@ -45,6 +48,14 @@ export default async function DynamicPage({ params }: PageProps) {
           case 'featureGrid':
             return <FeatureGrid key={block.id || index} block={block} />
 
+          case 'ctaBanner':
+            return <CtaBanner key={block.id || index} block={block} />
+
+          case 'stepsList':
+            return <StepsList key={block.id || index} block={block} />
+
+          case 'testimonials':
+            return <Testimonials key={block.id || index} block={block} />
           default:
             return null
         }

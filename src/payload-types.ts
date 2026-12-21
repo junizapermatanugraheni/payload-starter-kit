@@ -276,6 +276,63 @@ export interface Page {
         blockName?: string | null;
         blockType: 'featureGrid';
       }
+    | {
+        layoutVariant?: ('centered' | 'split-overlap') | null;
+        appearance?: {
+          theme?: ('forest' | 'navy' | 'wood' | 'neutral') | null;
+        };
+        eyebrow?: string | null;
+        headline: string;
+        subheadline?: string | null;
+        primaryCtaLabel?: string | null;
+        primaryCtaUrl?: string | null;
+        secondaryCtaLabel?: string | null;
+        secondaryCtaUrl?: string | null;
+        note?: string | null;
+        image?: (number | null) | Media;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'ctaBanner';
+      }
+    | {
+        appearance?: {
+          stepColor?: ('violet' | 'forest' | 'wood' | 'orange' | 'navy') | null;
+          backgroundColor?: ('cream' | 'white' | 'slate' | 'peach' | 'sage') | null;
+        };
+        headline: string;
+        subheadline?: string | null;
+        steps?:
+          | {
+              meta: string;
+              title: string;
+              description: string;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'stepsList';
+      }
+    | {
+        appearance?: {
+          theme?: ('wood' | 'forest' | 'navy' | 'neutral') | null;
+        };
+        eyebrow?: string | null;
+        headline: string;
+        subheadline?: string | null;
+        items?:
+          | {
+              quote: string;
+              name: string;
+              role: string;
+              image?: (number | null) | Media;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'testimonials';
+      }
   )[];
   updatedAt: string;
   createdAt: string;
@@ -517,6 +574,72 @@ export interface PagesSelect<T extends boolean = true> {
                   };
               mainImage?: T;
               insetImage?: T;
+              id?: T;
+              blockName?: T;
+            };
+        ctaBanner?:
+          | T
+          | {
+              layoutVariant?: T;
+              appearance?:
+                | T
+                | {
+                    theme?: T;
+                  };
+              eyebrow?: T;
+              headline?: T;
+              subheadline?: T;
+              primaryCtaLabel?: T;
+              primaryCtaUrl?: T;
+              secondaryCtaLabel?: T;
+              secondaryCtaUrl?: T;
+              note?: T;
+              image?: T;
+              id?: T;
+              blockName?: T;
+            };
+        stepsList?:
+          | T
+          | {
+              appearance?:
+                | T
+                | {
+                    stepColor?: T;
+                    backgroundColor?: T;
+                  };
+              headline?: T;
+              subheadline?: T;
+              steps?:
+                | T
+                | {
+                    meta?: T;
+                    title?: T;
+                    description?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        testimonials?:
+          | T
+          | {
+              appearance?:
+                | T
+                | {
+                    theme?: T;
+                  };
+              eyebrow?: T;
+              headline?: T;
+              subheadline?: T;
+              items?:
+                | T
+                | {
+                    quote?: T;
+                    name?: T;
+                    role?: T;
+                    image?: T;
+                    id?: T;
+                  };
               id?: T;
               blockName?: T;
             };
